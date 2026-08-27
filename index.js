@@ -13,7 +13,8 @@ async function run() {
     const context = github.context;
     
     // 3. Get the automatic GitHub token from environment variables
-    const token = core.getInput('github-token');
+    //const token = core.getInput('github-token'); 
+    const token = core.getInput('github-token', { required: true });
     
     // 4. Initialize Octokit to make API calls
     const octokit = github.getOctokit(token);
