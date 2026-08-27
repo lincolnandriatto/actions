@@ -6,16 +6,16 @@ import * as github from '@actions/github';
 async function run() {
   try {
     // 1. Get user input defined in action.yml
-    const nameToGreet = core.getInput('who-to-greet');
-    console.log(`Hello ${nameToGreet}!`);
+   // const nameToGreet = core.getInput('who-to-greet');
+    //console.log(`Hello ${nameToGreet}!`);
 
     // 2. Access the runner's context (e.g., repository info)
     const context = github.context;
-    
+   console.log(`Repository: ${context.repo.owner}/${context.repo.repo}`);
     // 3. Get the automatic GitHub token from environment variables
     //const token = core.getInput('github-token'); 
     const token = core.getInput('github-token', { required: true });
-    
+    console.log(`GitHub Token: ${token ? 'Provided' : 'Not Provided'}`); 
     // 4. Initialize Octokit to make API calls
     const octokit = github.getOctokit(token);
 
