@@ -19,23 +19,6 @@ async function run() {
 
     console.log(`Informações do remetente:: ${JSON.stringify(github.context.payload.sender)}`);
 
-    // 3. Get the automatic GitHub token from environment variables
-    //const token = core.getInput('github-token'); 
-    // const token = core.getInput('github-token', { required: true });
-    // console.log(`GitHub Token: ${token ? 'Provided' : 'Not Provided'}`); 
-    // // 4. Initialize Octokit to make API calls
-    // const octokit = github.getOctokit(token);
-
-    // // Example API Call: Add a comment to an issue
-    // if (context.payload.issue) {
-    //   await octokit.rest.issues.createComment({
-    //     owner: context.repo.owner,
-    //     repo: context.repo.repo,
-    //     issue_number: context.payload.issue.number,
-    //     body: `Thank you for posting, ${nameToGreet}!`,
-    //   });
-    // }
-
   } catch (error) {
     // Fail the workflow run if something goes wrong
     core.setFailed(error.message);
