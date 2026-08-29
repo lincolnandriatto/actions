@@ -17,7 +17,7 @@ async function run() {
     const username = github.context.actor;
     console.log(`O evento foi disparado por: ${username}`);
 
-    console.log(`Informações do remetente: ${JSON.stringify(github.context.payload.sender)}`);
+    console.log(`Informações do remetente:: ${JSON.stringify(github.context.payload.sender)}`);
 
     // 3. Get the automatic GitHub token from environment variables
     //const token = core.getInput('github-token'); 
